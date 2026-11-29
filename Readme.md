@@ -100,6 +100,6 @@ Tableau-Sales-Dataset-Big/
 
 ## Contact
 
-- **Phone:** 
+- **Phone:** ![9520132466](9520132466)
 - **Email:** 
 - **LinkedIn:** 
