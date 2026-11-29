@@ -1,0 +1,27 @@
+relationship a7facb08-ba73-4790-9d92-bcf345a2c873
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.Shipping_Date
+	toColumn: LocalDateTable_12783837-ff50-430d-bf7f-b40d84c0e2da.Date
+
+relationship AutoDetected_f513f90c-1a35-4d60-8066-7660acffdefb
+	fromColumn: Orders.Customer_ID
+	toColumn: Customers.Customer_ID
+
+relationship AutoDetected_6a3c7375-9ffd-4e64-940a-d2d06ab9c096
+	fromColumn: Orders.Product_ID
+	toColumn: Products.Product_ID
+
+relationship b01553dc-19d5-4069-ab03-bcf1deea246e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: _.Date
+	toColumn: LocalDateTable_382752b6-8692-44e9-a231-7185a1d50766.Date
+
+relationship 682a97df-3885-4ca5-8577-eb7d6a462b8e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_64a55bc0-657e-471b-b976-65d8ae1d08d0.Date
+
+relationship a943cbae-97de-326f-1052-18655907f362
+	fromColumn: Orders.Order_Date
+	toColumn: Calendar.Date
+

@@ -1,0 +1,89 @@
+table Customers
+	lineageTag: 800b5825-14b4-4642-a372-ef345dba4d80
+
+	column Customer_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: cb6cab8f-1f78-4320-abcd-814c0af6c3de
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' First_Name'
+		dataType: string
+		lineageTag: 9473b237-6603-4b98-b20a-a61b8d37068a
+		summarizeBy: none
+		sourceColumn: " First_Name"
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Last_Name'
+		dataType: string
+		lineageTag: 4d2a700d-2de9-4ef9-b855-e54d734ab52b
+		summarizeBy: none
+		sourceColumn: " Last_Name"
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Postal_Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b0c9138-0af8-4e54-bac5-166875207658
+		dataCategory: PostalCode
+		summarizeBy: none
+		sourceColumn: " Postal_Code"
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 27625636-1830-466f-b6f1-1422e0fe7e26
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Country'
+		dataType: string
+		lineageTag: 56d28b46-ea2e-410c-a06c-c06a632cb5d9
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: " Country"
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 402cf828-eadb-47c9-b6ae-bad1746b636d
+		summarizeBy: none
+		sourceColumn: " Score"
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name = TRIM(Customers[ First_Name]) & " " & TRIM(Customers[ Last_Name])
+		lineageTag: 57daa6c2-5890-43f2-b60e-89699f2952ab
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		queryGroup: Data
+		source =
+				let
+				    Source = Folder.Files(address),
+				    #"C:\Users\Hp\Downloads\Tableau-Sales-Dataset-Big\data\_Customers csv" = Source{[#"Folder Path"=address,Name="Customers.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\Users\Hp\Downloads\Tableau-Sales-Dataset-Big\data\_Customers csv",[Delimiter=";", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Customer_ID", Int64.Type}, {" First_Name", type text}, {" Last_Name", type text}, {" Postal_Code", Int64.Type}, {" City", type text}, {" Country", type text}, {" Score", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{" City", "City"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

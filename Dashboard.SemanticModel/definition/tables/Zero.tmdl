@@ -1,0 +1,247 @@
+table Zero
+	lineageTag: 6e2ff3ce-39fe-4f9c-bcbd-9011a9d79828
+
+	measure 'CY Sales' = SUM(Orders[Sales])
+		displayFolder: Sales
+		lineageTag: a5b6fdbe-0af8-42f7-9114-134c631ac8b8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales YTD' = CALCULATE([CY Sales], DATESYTD('Calendar'[Date]))
+		displayFolder: Sales
+		lineageTag: 954233f0-2197-4de6-8eb1-ffb581ab9e53
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PY Sales' = ```
+			
+			CALCULATE( 
+			    [CY Sales], 
+			    SAMEPERIODLASTYEAR('Calendar'[Date])
+			)
+			```
+		displayFolder: Sales
+		lineageTag: fcb78374-dd08-417e-a965-e3512d7ed1ea
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'delta sales' = [CY Sales] -  [PY Sales]
+		displayFolder: Sales
+		lineageTag: 7ddda75d-a650-4cb6-8c54-25ce02ae3355
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Growth Sales' = DIVIDE( [delta sales] ,  [PY Sales], 0)
+		displayFolder: Sales
+		lineageTag: e054643a-739b-44bd-b1cf-004404587186
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CY Sales Formatted' = ```
+			
+			SWITCH( TRUE(), 
+			[CY Sales] > 100000, 
+			FORMAT([CY Sales]/100000, "$ #0.00 Lac"),
+			
+			[CY Sales] > 1000, 
+			FORMAT([CY Sales]/1000, "$ #0.0 K"),
+			
+			FORMAT([CY Sales], "$ #0.0")
+			)
+			```
+		displayFolder: Sales
+		lineageTag: 46127133-ad06-47f7-9609-dfa7cf58c134
+
+	measure 'Growth Sales Formatted' = ```
+			
+			IF([Growth Sales] > 0, 
+			FORMAT([Growth Sales] , "▲ #00.00 %"),
+			FORMAT(-[Growth Sales] , "▼ #00.00 %"))
+			
+			```
+		displayFolder: Sales
+		lineageTag: f1f72e4a-250f-4312-befe-ea8789a89acf
+
+	measure LineChartSalesMaxHight = ```
+			
+			MAXX(
+			    VALUES('Calendar'[Month]),
+			    CALCULATE( 
+			        MAX(
+			            [CY Sales], [PY Sales]
+			        )
+			    )
+			    )*1.2
+			```
+		displayFolder: Style
+		lineageTag: 39a96782-a71d-4fab-8486-fca7bdf9e886
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CurrentYear = SELECTEDVALUE('Calendar'[Year])
+		lineageTag: 553fc5d6-27a9-4e9c-821d-76bbf4306682
+
+		formatStringDefinition = ""
+
+	measure QuantityLineTitle = "Total Qty Sold " & [CurrentYear]
+		displayFolder: Style
+		lineageTag: 12ba2f94-0cd5-485b-9dd5-b29cf726183e
+
+	measure LineChartProfitMaxHight1 = ```
+			
+			MAXX(
+			    VALUES('Calendar'[Month]),
+			    CALCULATE( 
+			        MAX(
+			            Orders[Profit]
+			        )
+			    )
+			    )*3
+			```
+		lineageTag: fbc57fc3-9d9d-46cc-a1a6-4d5b22953626
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LineChartProfitMaxHight2 = ```
+			
+			MAXX(
+			    VALUES('Calendar'[Month]),
+			    CALCULATE( 
+			        DISTINCTCOUNT(Orders[Customer_ID])
+			    )
+			    )*1.2
+			```
+		formatString: 0
+		lineageTag: 63ade696-2600-4404-b211-df0b610b4b82
+
+	measure sum = SUM(Orders[Quantity])
+		formatString: 0
+		displayFolder: DAX
+		lineageTag: b3a20ddf-8b19-4d01-b1fe-66e55f32e6fe
+
+	measure perOrderQuantity = [sum] / COUNT(Orders[Order_ID])
+		displayFolder: DAX
+		lineageTag: 68bc6797-23c6-4efd-9c58-10e611cd4ab3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Calculate things' = ```
+			
+			
+			CALCULATE( SUM(Orders[Quantity]), 
+			ALL(Customers)
+			)
+			```
+		formatString: 0
+		lineageTag: 52be4245-a899-479d-97ed-8afa999391f4
+
+	measure selectedRows = SELECTEDVALUE(Customers[ Country])
+		lineageTag: 0935a7ed-057b-4c63-9c53-36e2375787e1
+
+	measure title = "Analysis by " & [selectedRows]
+		lineageTag: 8666c972-efce-452c-b8b8-12ef5b3f2d51
+
+	measure 'Total Sales' = SUM(Orders[Sales])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0001-4000-8000-000000000001
+
+	measure 'Total Profit' = SUM(Orders[Profit])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0001-4000-8000-000000000002
+
+	measure 'Profit Margin %' = DIVIDE([Total Profit], [Total Sales], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0001-4000-8000-000000000003
+
+	measure 'Total Orders' = COUNTROWS(Orders)
+		formatString: #,0
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0001-4000-8000-000000000004
+
+	measure 'Avg Discount %' = AVERAGE(Orders[Discount])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0001-4000-8000-000000000005
+
+	measure 'Full Price Profit' = CALCULATE([Total Profit], Orders[Discount] = 0)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0002-4000-8000-000000000001
+
+	measure 'Over-Discount Loss' = CALCULATE([Total Profit], Orders[Discount] > 0.2)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0002-4000-8000-000000000002
+
+	measure 'Over-Discount Orders' = CALCULATE([Total Orders], Orders[Discount] > 0.2)
+		formatString: #,0
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0002-4000-8000-000000000003
+
+	measure 'Profit Status Color' = IF([Total Profit] >= 0, "#059669", "#DC2626")
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0002-4000-8000-000000000004
+
+	measure 'France Sales' = CALCULATE([Total Sales], Customers[ Country] = "France")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0003-4000-8000-000000000001
+
+	measure 'USA Sales' = CALCULATE([Total Sales], Customers[ Country] = "USA")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0003-4000-8000-000000000002
+
+	measure 'Germany Sales' = CALCULATE([Total Sales], Customers[ Country] = "Germany")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0003-4000-8000-000000000003
+
+	measure 'Italy Sales' = CALCULATE([Total Sales], Customers[ Country] = "Italy")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0003-4000-8000-000000000004
+
+	measure 'Active Customers' = DISTINCTCOUNT(Orders[Customer_ID])
+		formatString: #,0
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0004-4000-8000-000000000001
+
+	measure 'Avg Ship Days' = AVERAGEX(Orders, DATEDIFF(Orders[Order_Date], Orders[Shipping_Date], DAY))
+		formatString: 0.0
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0004-4000-8000-000000000002
+
+	measure 'Total Units' = SUM(Orders[Quantity])
+		formatString: #,0
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0004-4000-8000-000000000003
+
+	measure 'Avg Customer Score' = AVERAGE(Customers[ Score])
+		formatString: 0.0
+		displayFolder: Swiss Cobalt
+		lineageTag: c0b41701-0004-4000-8000-000000000004
+
+	column Zero
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fe141af-b04b-4a5a-a73c-5d5c9aff2bb0
+		summarizeBy: sum
+		sourceColumn: Zero
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Zero = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlCKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Zero = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Zero", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

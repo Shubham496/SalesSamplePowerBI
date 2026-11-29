@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 618.38305001469348,
+            "y": -50
+          },
+          "nodeIndex": "Customers",
+          "nodeLineageTag": "800b5825-14b4-4642-a372-ef345dba4d80",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 338.430000193185,
+            "y": 559.755173
+          },
+          "nodeIndex": "Orders",
+          "nodeLineageTag": "2005ade3-c021-46cb-9702-eed057bb147d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 15.985110779600177
+          },
+          "nodeIndex": "Products",
+          "nodeLineageTag": "22da3138-8906-48f4-90af-b956874f6c9b",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 330.89124019999622,
+            "y": 0
+          },
+          "nodeIndex": "_",
+          "nodeLineageTag": "590c5949-797e-425f-b67e-4d9a76ce9be7",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 949.26432343705687,
+            "y": 0
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "b8929b5d-da02-464e-83f9-d2565143b69b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 951.59046601469356,
+            "y": 341.758732
+          },
+          "nodeIndex": "Zero",
+          "nodeLineageTag": "6e2ff3ce-39fe-4f9c-bcbd-9011a9d79828",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 56.447393005377734,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

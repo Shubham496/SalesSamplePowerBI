@@ -1,0 +1,108 @@
+table _
+	lineageTag: 590c5949-797e-425f-b67e-4d9a76ce9be7
+
+	column Date
+		formatString: General Date
+		lineageTag: 1a9c6735-223e-48c6-866b-7e0760208c14
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: b01553dc-19d5-4069-ab03-bcf1deea246e
+			defaultHierarchy: LocalDateTable_382752b6-8692-44e9-a231-7185a1d50766.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: e58b528b-3c69-43af-8942-08840c8cbbe6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month No'
+		formatString: 0
+		lineageTag: 8796a64e-7c0b-4feb-bf98-18c8de69e94d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: dab0a620-d901-4484-a505-93db0cc68b43
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Short Month'
+		lineageTag: 76313d24-7a71-426c-9bef-5aa3d49aba13
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Short Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 30889912-4120-4093-8e87-aeb11eab3ad3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		formatString: 0
+		lineageTag: de466c39-b6d8-4862-a8c1-cf5cb0c99628
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Day]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday No'
+		formatString: 0
+		lineageTag: a8fc783d-51b1-409d-8c52-b18ea01ec7d4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Weekday No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: 253cbfc1-7f4c-4d82-96e7-fef38165d62a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _ = calculated
+		mode: import
+		source = ```
+				
+				ADDCOLUMNS (
+				    CALENDAR (
+				        MIN(Orders[Order_Date]),
+				        MAX(Orders[Order_Date])
+				    ),
+				    "Day", DAY ( [Date] ),
+				    "Weekday No", WEEKDAY ( [Date], 1 ),
+				    "Weekday", FORMAT ( [Date], "DDDD" ),
+				    "Month No", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "MMMM" ),
+				    "Short Month", FORMAT ( [Date], "MMM" ),
+				    "Quarter", "Q" & FORMAT ( [Date], "Q" ),
+				    "Year", YEAR ( [Date] )
+				)
+				
+				```
+
+	annotation PBI_Id = 883b6c4ead074984889ab1e3d999b48b
+

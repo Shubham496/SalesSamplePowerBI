@@ -1,0 +1,144 @@
+table Orders
+	lineageTag: 2005ade3-c021-46cb-9702-eed057bb147d
+
+	column Order_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: e34b6150-4029-4d2b-bb9d-0721a67d4032
+		summarizeBy: count
+		sourceColumn: Order_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f5f77b8-0771-4597-83c3-e16a83f0e899
+		summarizeBy: distinctCount
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = User
+
+	column Product_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 244c1c16-b159-4a0c-974b-9f2b3f18e285
+		summarizeBy: none
+		sourceColumn: Product_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 27c3c5aa-8059-466f-99b0-f32723ed389d
+		summarizeBy: none
+		sourceColumn: Order_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Shipping_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a587b9ea-13f9-477c-912d-1417d41d60ea
+		summarizeBy: none
+		sourceColumn: Shipping_Date
+
+		variation Variation
+			isDefault
+			relationship: a7facb08-ba73-4790-9d92-bcf345a2c873
+			defaultHierarchy: LocalDateTable_12783837-ff50-430d-bf7f-b40d84c0e2da.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 11f394e4-dbc9-4c3d-b9a5-78c408970b22
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount
+		dataType: double
+		lineageTag: b8a6d4f9-7e6a-4cc3-8ae2-90b9a585fb46
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Profit
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d996b471-756f-4b2d-8b15-6e7926b4f8f8
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Unit_Price
+		dataType: double
+		lineageTag: 6df9d0d2-df77-4e8a-8829-7b02b4321918
+		summarizeBy: sum
+		sourceColumn: Unit_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sales
+		dataType: double
+		lineageTag: 340d6f29-c3d4-43f6-b87e-e00871e699bc
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Bill = RELATED(Products[SP]) * Orders[Quantity]
+		lineageTag: 7d417781-07f7-45d4-ac7c-2abbf650b20d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Band' = IF(Orders[Discount] = 0, "0% Full Price", IF(Orders[Discount] <= 0.2, "1-20%", IF(Orders[Discount] <= 0.4, "21-40%", ">40%")))
+		lineageTag: c0b41701-0002-4000-8000-000000000010
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ship Lead Band' = VAR d = DATEDIFF(Orders[Order_Date], Orders[Shipping_Date], DAY) RETURN IF(d <= 7, "1-7 Days", IF(d <= 14, "8-14 Days", IF(d <= 21, "15-21 Days", "22-30 Days")))
+		lineageTag: c0b41701-0004-4000-8000-000000000010
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Orders = m
+		mode: import
+		queryGroup: Data
+		source =
+				let
+				    Source = Folder.Files(address),
+				    #"C:\Users\Hp\Downloads\Tableau-Sales-Dataset-Big\data\_Orders csv" = Source{[#"Folder Path"=address,Name="Orders.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\Users\Hp\Downloads\Tableau-Sales-Dataset-Big\data\_Orders csv",[Delimiter=";", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Order_ID", Int64.Type}, {"Customer_ID", Int64.Type}, {"Product_ID", Int64.Type}, {"Order_Date", type date}, {"Shipping_Date", type date}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}, {"Unit_Price", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

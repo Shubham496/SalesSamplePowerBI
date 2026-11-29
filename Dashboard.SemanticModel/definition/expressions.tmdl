@@ -1,0 +1,7 @@
+expression address = "F:\Projects\PowerBi\ducat\Tableau-Sales-Dataset-Big\data\" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 837c40ca-7749-43bf-bf97-0c5bb3bdd12f
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

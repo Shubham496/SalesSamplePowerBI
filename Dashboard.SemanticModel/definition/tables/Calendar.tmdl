@@ -1,0 +1,94 @@
+table Calendar
+	lineageTag: b8929b5d-da02-464e-83f9-d2565143b69b
+
+	column Date
+		formatString: General Date
+		lineageTag: 8230ad96-737f-48a6-9455-38df2bdb4eed
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: _[Date]
+
+		variation Variation
+			isDefault
+			relationship: 682a97df-3885-4ca5-8577-eb7d6a462b8e
+			defaultHierarchy: LocalDateTable_64a55bc0-657e-471b-b976-65d8ae1d08d0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 64c1ce0f-b166-456a-ba22-fd5a2eb27c19
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: _[Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month No'
+		formatString: 0
+		lineageTag: 2cc2dc70-324a-4d4f-8ae7-c370a05da4ba
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: _[Month No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 99e6d868-7bd9-486b-962c-079111e70485
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: _[Month]
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Short Month'
+		lineageTag: 83953da8-7d67-4d32-8b7c-3e7af48fcc8d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: _[Short Month]
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 704c639c-32f8-4730-90fe-e6081cd1c901
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: _[Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		formatString: 0
+		lineageTag: e28d3c77-e181-4447-90b7-28082df6a9cd
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: _[Day]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday No'
+		formatString: 0
+		lineageTag: 903be8a9-5694-40f3-82b9-790e2851161c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: _[Weekday No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: 4339df64-9cf3-43e8-ae8b-ea4acf7795f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: _[Weekday]
+		sortByColumn: 'Weekday No'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source = _
+
+	annotation PBI_Id = a1cd3eb92e3649fd8addafa9d67233cd
+

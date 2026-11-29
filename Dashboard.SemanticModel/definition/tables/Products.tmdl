@@ -1,0 +1,66 @@
+table Products
+	lineageTag: 22da3138-8906-48f4-90af-b956874f6c9b
+
+	column Product_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 025e33e6-3ab1-425f-ae15-e4cf6b5f60d2
+		summarizeBy: none
+		sourceColumn: Product_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Name
+		dataType: string
+		lineageTag: 7ca39801-b442-4c92-977b-8dd1a4e4b4c9
+		summarizeBy: none
+		sourceColumn: Product_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 0418812c-2bc9-4fbc-8078-d649e8d3d44b
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub_Category
+		dataType: string
+		lineageTag: 4ae6fd4d-4a44-4723-95f2-ec1e0dfe4af7
+		summarizeBy: none
+		sourceColumn: Sub_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column SP
+		dataType: double
+		lineageTag: d5c6d916-903d-4365-973b-a47e40bf2704
+		summarizeBy: none
+		sourceColumn: SP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Products = m
+		mode: import
+		queryGroup: Data
+		source =
+				let
+				    Source = Folder.Files(address),
+				    #"C:\Users\Hp\Downloads\Tableau-Sales-Dataset-Big\data\_Products csv" = Source{[#"Folder Path"=address,Name="Products.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\Users\Hp\Downloads\Tableau-Sales-Dataset-Big\data\_Products csv",[Delimiter=";", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Product_ID", Int64.Type}, {"Product_Name", type text}, {"Category", type text}, {"Sub_Category", type text}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"Product_ID"}, Orders, {"Product_ID"}, "Orders", JoinKind.LeftOuter),
+				    #"Expanded Orders" = Table.ExpandTableColumn(#"Merged Queries", "Orders", {"Unit_Price"}, {"Unit_Price"}),
+				    #"Grouped Rows" = Table.Group(#"Expanded Orders", {"Product_ID", "Product_Name", "Sub_Category", "Category"}, {{"SP", each List.Average([Unit_Price]), type nullable number}})
+				in
+				    #"Grouped Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
