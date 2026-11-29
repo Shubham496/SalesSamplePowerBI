@@ -98,8 +98,9 @@ Tableau-Sales-Dataset-Big/
 
 ---
 
-## Contact
 
-- **Phone:** ![9520132466](9520132466)
-- **Email:** 
-- **LinkedIn:** 
+| Contact | Link |
+|--------|------|
+| 💼 LinkedIn | [Shubham Singh](https://www.linkedin.com/in/shubham-singh-64827a228/) |
+| 📧 Email | [iatco5h@gmail.com](mailto:iatco5h@gmail.com) |
+| 📞 Phone | [+91 9520132466](tel:+919520132466) |
